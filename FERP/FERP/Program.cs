@@ -1,6 +1,6 @@
-using FERP.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FERP.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +31,7 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

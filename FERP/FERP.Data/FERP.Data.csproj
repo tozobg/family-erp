@@ -24,4 +24,9 @@
     <ProjectReference Include="..\FERP.Models\FERP.Models.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Configurations\" />
+    <Folder Include="Repositories\" />
+  </ItemGroup>
+
 </Project>

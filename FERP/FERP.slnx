@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FERP.Core/FERP.Core.csproj" />
+  <Project Path="FERP.Data/FERP.Data.csproj" />
+  <Project Path="FERP.Models/FERP.Models.csproj" />
+  <Project Path="FERP/FERP.csproj" />
+</Solution>

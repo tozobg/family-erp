@@ -1,31 +1,245 @@
-html {
-  font-size: 14px;
+
+/* =========================================
+   FERP - Natural & Cozy Design System
+   ========================================= */
+
+:root {
+    /* Brand palette */
+    --color-earth: #74634D;
+    --color-sage: #A9A17C;
+    --color-clay: #D6A477;
+    /* Backgrounds */
+    --color-cream: #F5F0E7;
+    --color-white: #FFFFFF;
+    --color-surface: #FBF9F5;
+    /* Text */
+    --color-text: #403B33;
+    --color-text-muted: #81796D;
+    /* Borders */
+    --color-border: #E8E1D6;
+    /* Semantic colors */
+    --color-success: #71866A;
+    --color-danger: #B66D60;
+    --color-warning: #D6A477;
+    /* UI */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-soft: 0 4px 16px rgba(80, 65, 45, 0.07);
+    --shadow-hover: 0 8px 24px rgba(80, 65, 45, 0.11);
 }
 
-@media (min-width: 768px) {
-  html {
+/* =========================================
+   Base styles
+   ========================================= */
+
+html {
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-text);
+    font-family: "Segoe UI", sans-serif;
+    line-height: 1.6;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a {
+    color: var(--color-earth);
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    a:hover {
+        color: var(--color-sage);
+    }
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-earth);
+    font-weight: 600;
 }
+
+/* =========================================
+   Buttons
+   ========================================= */
+
+.btn {
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-earth);
+    border-color: var(--color-earth);
+    color: var(--color-white);
+}
+
+    .btn-primary:hover {
+        background-color: #5F503F;
+        border-color: #5F503F;
+        color: var(--color-white);
+        box-shadow: var(--shadow-soft);
+    }
+
+.btn-outline-primary {
+    color: var(--color-earth);
+    border-color: var(--color-earth);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--color-earth);
+        border-color: var(--color-earth);
+        color: var(--color-white);
+    }
+
+/* =========================================
+   Forms
+   ========================================= */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+    color: var(--color-text);
+    background-color: var(--color-white);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--color-sage);
+        box-shadow: 0 0 0 0.2rem rgba(169, 161, 124, 0.2);
+    }
+
+.form-label {
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+/* =========================================
+   Utility styles
+   ========================================= */
+
+.text-muted {
+    color: var(--color-text-muted) !important;
+}
+
+.card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    background-color: var(--color-white);
+}
+
+::selection {
+    background-color: var(--color-sage);
+    color: var(--color-white);
+}
+
+*:focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Navigation
+   ========================================= */
+
+.site-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.site-navbar {
+    min-height: 76px;
+}
+
+.site-brand {
+    color: var(--color-earth);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+    .site-brand:hover {
+        color: var(--color-sage);
+    }
+
+.site-nav-link {
+    color: var(--color-text-muted);
+    font-weight: 500;
+    padding: 0.6rem 0.85rem !important;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+    .site-nav-link:hover,
+    .site-nav-link.active {
+        color: var(--color-earth);
+        background-color: var(--color-cream);
+    }
+
+/* =========================================
+   Main content
+   ========================================= */
+
+.site-main {
+    min-height: calc(100vh - 160px);
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+
+.site-footer {
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    padding: 1.25rem 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+    .site-footer a {
+        color: var(--color-earth);
+    }
+
+        .site-footer a:hover {
+            color: var(--color-sage);
+        }
+
+
+/* =========================================
+   Identity - Manage Account Navigation
+   ========================================= */
+
+.nav-pills .nav-link {
+    color: var(--color-text-muted);
+    background-color: transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+    .nav-pills .nav-link:hover {
+        color: var(--color-earth);
+        background-color: var(--color-cream);
+    }
+
+    .nav-pills .nav-link.active,
+    .nav-pills .show > .nav-link {
+        color: var(--color-white);
+        background-color: var(--color-earth);
+    }
+
+    .nav-pills .nav-link:focus-visible {
+        outline: 2px solid var(--color-sage);
+        outline-offset: 3px;
+        box-shadow: none;
+    }

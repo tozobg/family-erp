@@ -53,9 +53,9 @@ a {
     transition: color 0.2s ease;
 }
 
-    a:hover {
-        color: var(--color-sage);
-    }
+a:hover {
+    color: var(--color-sage);
+}
 
 h1, h2, h3, h4, h5, h6 {
     color: var(--color-earth);
@@ -77,23 +77,23 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--color-white);
 }
 
-    .btn-primary:hover {
-        background-color: #5F503F;
-        border-color: #5F503F;
-        color: var(--color-white);
-        box-shadow: var(--shadow-soft);
-    }
+.btn-primary:hover {
+    background-color: #5F503F;
+    border-color: #5F503F;
+    color: var(--color-white);
+    box-shadow: var(--shadow-soft);
+}
 
 .btn-outline-primary {
     color: var(--color-earth);
     border-color: var(--color-earth);
 }
 
-    .btn-outline-primary:hover {
-        background-color: var(--color-earth);
-        border-color: var(--color-earth);
-        color: var(--color-white);
-    }
+.btn-outline-primary:hover {
+    background-color: var(--color-earth);
+    border-color: var(--color-earth);
+    color: var(--color-white);
+}
 
 /* =========================================
    Forms
@@ -108,11 +108,11 @@ h1, h2, h3, h4, h5, h6 {
     background-color: var(--color-white);
 }
 
-    .form-control:focus,
-    .form-select:focus {
-        border-color: var(--color-sage);
-        box-shadow: 0 0 0 0.2rem rgba(169, 161, 124, 0.2);
-    }
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-sage);
+    box-shadow: 0 0 0 0.2rem rgba(169, 161, 124, 0.2);
+}
 
 .form-label {
     color: var(--color-text);
@@ -165,9 +165,9 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.5px;
 }
 
-    .site-brand:hover {
-        color: var(--color-sage);
-    }
+.site-brand:hover {
+    color: var(--color-sage);
+}
 
 .site-nav-link {
     color: var(--color-text-muted);
@@ -177,11 +177,11 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.2s ease;
 }
 
-    .site-nav-link:hover,
-    .site-nav-link.active {
-        color: var(--color-earth);
-        background-color: var(--color-cream);
-    }
+.site-nav-link:hover,
+.site-nav-link.active {
+    color: var(--color-earth);
+    background-color: var(--color-cream);
+}
 
 /* =========================================
    Main content
@@ -205,13 +205,13 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.9rem;
 }
 
-    .site-footer a {
-        color: var(--color-earth);
-    }
+.site-footer a {
+    color: var(--color-earth);
+}
 
-        .site-footer a:hover {
-            color: var(--color-sage);
-        }
+.site-footer a:hover {
+    color: var(--color-sage);
+}
 
 
 /* =========================================
@@ -227,19 +227,77 @@ h1, h2, h3, h4, h5, h6 {
     transition: all 0.2s ease;
 }
 
-    .nav-pills .nav-link:hover {
-        color: var(--color-earth);
-        background-color: var(--color-cream);
+.nav-pills .nav-link:hover {
+    color: var(--color-earth);
+    background-color: var(--color-cream);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    color: var(--color-white);
+    background-color: var(--color-earth);
+}
+
+.nav-pills .nav-link:focus-visible {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   Identity - Manage Account Layout
+   ========================================= */
+
+.manage-page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.manage-heading {
+    margin-bottom: 2rem;
+}
+
+    .manage-heading h1 {
+        font-size: 2rem;
+        margin-bottom: 0.4rem;
     }
 
-    .nav-pills .nav-link.active,
-    .nav-pills .show > .nav-link {
-        color: var(--color-white);
-        background-color: var(--color-earth);
+    .manage-heading p {
+        color: var(--color-text-muted);
+        margin-bottom: 0;
     }
 
-    .nav-pills .nav-link:focus-visible {
-        outline: 2px solid var(--color-sage);
-        outline-offset: 3px;
-        box-shadow: none;
+.manage-nav-card,
+.manage-content-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    height: 100%;
+}
+
+.manage-section-title {
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.manage-content-card h1,
+.manage-content-card h2,
+.manage-content-card h3 {
+    color: var(--color-earth);
+}
+
+@media (max-width: 767.98px) {
+    .manage-heading h1 {
+        font-size: 1.65rem;
     }
+
+    .manage-nav-card,
+    .manage-content-card {
+        padding: 1.15rem;
+    }
+}

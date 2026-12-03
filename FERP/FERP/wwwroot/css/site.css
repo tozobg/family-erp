@@ -424,9 +424,146 @@ h1, h2, h3, h4, h5, h6 {
     padding-top: 1.5rem;
 }
 
-/* Identity - Change Password Page */
+/* =========================================
+   Identity - Change Password Page
+   ========================================= */
 .password-change-section {
     border-top: 1px solid var(--color-border);
     margin-top: 0.5rem;
     padding-top: 1.5rem;
 }
+
+/* =========================================
+   Identity - Two-factor authentication
+   ========================================= */
+.two-factor-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.two-factor-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid;
+    border-radius: 14px;
+}
+
+    .two-factor-status.enabled {
+        background-color: #F0F4ED;
+        border-color: #D5E1CF;
+        color: #526B4B;
+    }
+
+    .two-factor-status.pending {
+        background-color: #F8F3EA;
+        border-color: #E8DCC8;
+        color: #806B4F;
+    }
+
+    .two-factor-status .status-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .two-factor-status.enabled .status-icon {
+        background-color: #DCE8D5;
+        color: #526B4B;
+    }
+
+    .two-factor-status.pending .status-icon {
+        background-color: #EFE3D0;
+        color: #806B4F;
+    }
+
+    .two-factor-status strong {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 1rem;
+    }
+
+    .two-factor-status p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+.two-factor-section {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+    .two-factor-section:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .two-factor-section h4 {
+        margin-bottom: 0.5rem;
+        color: var(--text);
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .two-factor-section p {
+        margin-bottom: 1.25rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+.two-factor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.two-factor-page .alert {
+    margin-bottom: 0;
+    border-radius: 10px;
+}
+
+.two-factor-page .btn {
+    border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+    .two-factor-status {
+        padding: 1rem;
+    }
+
+    .two-factor-actions {
+        flex-direction: column;
+    }
+
+        .two-factor-actions .btn {
+            width: 100%;
+        }
+}
+
+/* =========================================
+   Authenticator - Step numbers
+   ========================================= */
+/*
+.authenticator-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--color-earth);
+    color: var(--color-white);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+}*/

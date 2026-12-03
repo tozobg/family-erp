@@ -1,42 +1,109 @@
 ﻿@page
 @model EmailModel
+
 @{
     ViewData["Title"] = "Manage Email";
     ViewData["ActivePage"] = ManageNavPages.Email;
 }
 
-<h3>@ViewData["Title"]</h3>
-<partial name="_StatusMessage" for="StatusMessage" />
-<div class="row">
-    <div class="col-md-6">
-        <form id="email-form" method="post">
-            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-            @if (Model.IsEmailConfirmed)
-            {
-                <div class="form-floating mb-3 input-group">
-                    <input asp-for="Email" class="form-control" placeholder="Please enter your email." disabled />
-                        <div class="input-group-append">
-                            <span class="h-100 input-group-text text-success font-weight-bold">✓</span>
-                        </div>
-                    <label asp-for="Email" class="form-label"></label>
-                </div>
-            }
-            else
-            {
-                <div class="form-floating mb-3">
-                    <input asp-for="Email" class="form-control" placeholder="Please enter your email." disabled />
-                    <label asp-for="Email" class="form-label"></label>
-                    <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="btn btn-link">Send verification email</button>
-                </div>
-            }
-            <div class="form-floating mb-3">
-                <input asp-for="Input.NewEmail" class="form-control" autocomplete="email" aria-required="true" placeholder="Please enter new email." />
-                <label asp-for="Input.NewEmail" class="form-label"></label>
-                <span asp-validation-for="Input.NewEmail" class="text-danger"></span>
-            </div>
-            <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="w-100 btn btn-lg btn-primary">Change email</button>
-        </form>
+<div class="profile-page">
+
+    <div class="profile-page-heading">
+        <h3>Email address</h3>
+        <p>Manage your email address and its verification status.</p>
     </div>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    <form id="email-form" method="post" class="profile-form">
+
+        <div asp-validation-summary="All"
+             class="text-danger validation-summary"
+             role="alert">
+        </div>
+
+        <div class="profile-form-section">
+
+            <h4>Current email</h4>
+            <p class="profile-section-description">
+                Your email address is used for account communication
+                and important notifications.
+            </p>
+
+            <div class="mb-4">
+                <label asp-for="Email" class="form-label">
+                    Current email address
+                </label>
+
+                <div class="email-status-group">
+                    <input asp-for="Email"
+                           class="form-control"
+                           disabled />
+
+                    @if (Model.IsEmailConfirmed)
+                    {
+                        <span class="email-status confirmed">
+                            <span class="status-icon">✓</span>
+                            Verified
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="email-status pending">
+                            Not verified
+                        </span>
+                    }
+                </div>
+
+                @if (!Model.IsEmailConfirmed)
+                {
+                    <button id="email-verification"
+                            type="submit"
+                            asp-page-handler="SendVerificationEmail"
+                            class="btn btn-outline-primary mt-3">
+                        Send verification email
+                    </button>
+                }
+            </div>
+
+        </div>
+
+        <div class="profile-form-section email-change-section">
+
+            <h4>Change email address</h4>
+            <p class="profile-section-description">
+                Enter your new email address. You will need to
+                confirm the change using the link sent to it.
+            </p>
+
+            <div class="mb-4">
+                <label asp-for="Input.NewEmail" class="form-label">
+                    New email address
+                </label>
+
+                <input asp-for="Input.NewEmail"
+                       class="form-control"
+                       autocomplete="email"
+                       aria-required="true"
+                       placeholder="Enter your new email address" />
+
+                <span asp-validation-for="Input.NewEmail"
+                      class="text-danger">
+                </span>
+            </div>
+
+        </div>
+
+        <div class="profile-form-actions">
+            <button id="change-email-button"
+                    type="submit"
+                    asp-page-handler="ChangeEmail"
+                    class="btn btn-primary">
+                Change email
+            </button>
+        </div>
+
+    </form>
 </div>
 
 @section Scripts {

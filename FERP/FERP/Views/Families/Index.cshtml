@@ -20,6 +20,14 @@
                         {
                             <p class="card-text">@family.Description</p>
                         }
+                        <form asp-controller="Families"
+                              asp-action="Select"
+                              method="post">
+                            <input type="hidden" name="familyId" value="@family.Id" />
+                            <button type="submit" class="btn btn-primary">
+                                Open Family
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

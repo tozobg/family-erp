@@ -1,0 +1,17 @@
+﻿@model FERP.Core.DTOs.Output.FamilyListItemDto
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="mb-5">
+    <h1 class="display-5 fw-semibold">Family Dashboard</h1>
+    <p class="lead text-muted">
+        Welcome to <strong>@Model.Name</strong>!
+    </p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p class="text-muted">@Model.Description</p>
+    }
+</div>

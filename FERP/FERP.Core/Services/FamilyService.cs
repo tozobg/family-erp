@@ -74,5 +74,12 @@ namespace FERP.Core.Services
                 Description = f.Description
             });
         }
+
+        public async Task<bool> IsUserActiveMemberAsync(Guid userId, Guid familyId)
+        {
+            var userFamilies = await _unitOfWork.Families.GetByUserIdAsync(userId);
+
+            return userFamilies.Any(family => family.Id == familyId);
+        }
     }
 }

@@ -12,10 +12,12 @@ namespace FERP.Controllers
     public class FamiliesController : BaseController
     {
         private readonly IFamilyService _familyService;
+        private readonly ICurrentFamilyService _currentFamilyService;
 
-        public FamiliesController(IFamilyService familyService)
+        public FamiliesController(IFamilyService familyService, ICurrentFamilyService currentFamilyService)
         {
             _familyService = familyService;
+            _currentFamilyService = currentFamilyService;
         }
 
         [HttpGet]
@@ -54,6 +56,24 @@ namespace FERP.Controllers
             await _familyService.CreateFamilyAsync(userId, inputModel);
 
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Select(Guid familyId)
+        {
+            Guid userId = GetUserId();
+
+            bool isActiveMember =
+                await _familyService.IsUserActiveMemberAsync(userId, familyId);
+
+            if (!isActiveMember)
+            {
+                return Forbid();
+            }
+
+            _currentFamilyService.SetCurrentFamily(familyId);
+
+            return RedirectToAction("Index", "Dashboard");
         }
     }
 }

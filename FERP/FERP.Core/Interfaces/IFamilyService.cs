@@ -1,4 +1,5 @@
 ﻿using FERP.Core.DTOs.Input;
+using FERP.Core.DTOs.Output;
 using FERP.Models;
 
 namespace FERP.Core.Interfaces
@@ -8,5 +9,7 @@ namespace FERP.Core.Interfaces
         Task<Family> CreateFamilyAsync(
             Guid userId,
             CreateFamilyDto inputModel);
+
+        Task<IEnumerable<FamilyListItemDto>> GetUserFamiliesAsync(Guid userId);
     }
 }

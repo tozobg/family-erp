@@ -7,7 +7,7 @@ namespace FERP.Data.Repositories
     {
         private readonly ApplicationDbContext _context;
 
-        public IRepository<Family> Families { get; }
+        public IFamilyRepository Families { get; }
         public IRepository<FamilyMember> FamilyMembers { get; }
         public IRepository<FamilySettings> FamilySettings { get; }
         public IRepository<FinancialAccount> FinancialAccounts { get; }
@@ -21,7 +21,7 @@ namespace FERP.Data.Repositories
         {
             _context = context;
 
-            Families = new Repository<Family>(_context);
+            Families = new FamilyRepository(_context);
             FamilyMembers = new Repository<FamilyMember>(_context);
             FamilySettings = new Repository<FamilySettings>(_context);
             FinancialAccounts = new Repository<FinancialAccount>(_context);

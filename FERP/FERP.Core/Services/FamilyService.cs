@@ -1,4 +1,5 @@
 ﻿using FERP.Core.DTOs.Input;
+using FERP.Core.DTOs.Output;
 using FERP.Core.Interfaces;
 using FERP.Core.Utilities;
 using FERP.Models;
@@ -15,9 +16,7 @@ namespace FERP.Core.Services
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Family> CreateFamilyAsync(
-            Guid userId,
-            CreateFamilyDto inputModel)
+        public async Task<Family> CreateFamilyAsync(Guid userId, CreateFamilyDto inputModel)
         {
             DtoValidator.Validate(inputModel);
 
@@ -62,6 +61,18 @@ namespace FERP.Core.Services
             await _unitOfWork.CompleteAsync();
 
             return family;
+        }
+
+        public async Task<IEnumerable<FamilyListItemDto>> GetUserFamiliesAsync(Guid userId)
+        {
+            IEnumerable<Family> families = await _unitOfWork.Families.GetByUserIdAsync(userId);
+
+            return families.Select(f => new FamilyListItemDto
+            {
+                Id = f.Id,
+                Name = f.Name,
+                Description = f.Description
+            });
         }
     }
 }

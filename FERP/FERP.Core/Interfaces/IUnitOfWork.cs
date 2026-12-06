@@ -4,7 +4,7 @@ namespace FERP.Core.Interfaces
 {
     public interface IUnitOfWork
     {
-        IRepository<Family> Families { get; }
+        IFamilyRepository Families { get; }
         IRepository<FamilyMember> FamilyMembers { get; }
         IRepository<FamilySettings> FamilySettings { get; }
         IRepository<FinancialAccount> FinancialAccounts { get; }

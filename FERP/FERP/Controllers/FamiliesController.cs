@@ -1,14 +1,15 @@
 ﻿
-using System.Security.Claims;
 using FERP.Core.DTOs.Input;
+using FERP.Core.DTOs.Output;
 using FERP.Core.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace FERP.Controllers
 {
     [Authorize]
-    public class FamiliesController : Controller
+    public class FamiliesController : BaseController
     {
         private readonly IFamilyService _familyService;
 
@@ -18,9 +19,14 @@ namespace FERP.Controllers
         }
 
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+            Guid userId = GetUserId();
+
+            IEnumerable<FamilyListItemDto> families =
+                await _familyService.GetUserFamiliesAsync(userId);
+
+            return View(families);
         }
 
         [HttpGet]

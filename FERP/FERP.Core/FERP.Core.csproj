@@ -10,8 +10,4 @@
     <ProjectReference Include="..\FERP.Models\FERP.Models.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="DTOs\Output\" />
-  </ItemGroup>
-
 </Project>

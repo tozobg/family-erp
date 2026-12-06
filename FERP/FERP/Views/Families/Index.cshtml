@@ -1,8 +1,33 @@
-﻿@{
+﻿@model IEnumerable<FERP.Core.DTOs.Output.FamilyListItemDto>
+
+@{
     ViewData["Title"] = "My Families";
 }
 
-<div class="container py-5">
+@if (Model != null && Model.Any())
+{
+    <h2>My Families</h2>
+
+    <div class="row">
+        @foreach (var family in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@family.Name</h5>
+
+                        @if (!string.IsNullOrWhiteSpace(family.Description))
+                        {
+                            <p class="card-text">@family.Description</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
     <div class="text-center mb-5">
         <h1 class="display-5 fw-semibold">Welcome to FERP!</h1>
 
@@ -11,7 +36,9 @@
             Choose how you would like to get started.
         </p>
     </div>
+}
 
+<div class="container py-5">
     <div class="row justify-content-center g-4">
 
         <div class="col-md-5">
@@ -59,6 +86,5 @@
                 </div>
             </div>
         </div>
-
     </div>
 </div>

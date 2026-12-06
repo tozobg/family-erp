@@ -1,6 +1,9 @@
 <Solution>
+  <Folder Name="/Data/">
+    <Project Path="FERP.Data.Common/FERP.Data.Common.csproj" Id="fa91c040-fe6f-47d1-9c9d-8d75d7f448f2" />
+    <Project Path="FERP.Data/FERP.Data.csproj" />
+    <Project Path="FERP.Models/FERP.Models.csproj" />
+  </Folder>
   <Project Path="FERP.Core/FERP.Core.csproj" />
-  <Project Path="FERP.Data/FERP.Data.csproj" />
-  <Project Path="FERP.Models/FERP.Models.csproj" />
   <Project Path="FERP/FERP.csproj" />
 </Solution>

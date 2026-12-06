@@ -1,0 +1,67 @@
+﻿using FERP.Core.DTOs.Input;
+using FERP.Core.Interfaces;
+using FERP.Core.Utilities;
+using FERP.Models;
+using FERP.Models.Enums;
+
+namespace FERP.Core.Services
+{
+    public class FamilyService : IFamilyService
+    {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public FamilyService(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        public async Task<Family> CreateFamilyAsync(
+            Guid userId,
+            CreateFamilyDto inputModel)
+        {
+            DtoValidator.Validate(inputModel);
+
+            Family family = new()
+            {
+                Name = inputModel.Name,
+                Description = inputModel.Description,
+                JoinCode = Guid.NewGuid().ToString("N")[..10]
+            };
+
+            await _unitOfWork.Families.AddAsync(family);
+
+            FamilyMember familyMember = new()
+            {
+                FamilyId = family.Id,
+                UserId = userId,
+                MemberType = FamilyMemberType.Adult,
+                Status = FamilyMemberStatus.Active,
+                IsFamilyAdmin = true,
+                IsActive = true
+            };
+
+            await _unitOfWork.FamilyMembers.AddAsync(familyMember);
+
+            FinancialAccount financialAccount = new()
+            {
+                FamilyMemberId = familyMember.Id,
+                Name = "Personal Account",
+                IsActive = true
+            };
+
+            await _unitOfWork.FinancialAccounts.AddAsync(financialAccount);
+
+            FamilySettings familySettings = new()
+            {
+                FamilyId = family.Id,
+                CurrencyCode = "EUR"
+            };
+
+            await _unitOfWork.FamilySettings.AddAsync(familySettings);
+
+            await _unitOfWork.CompleteAsync();
+
+            return family;
+        }
+    }
+}

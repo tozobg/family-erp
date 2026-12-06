@@ -11,5 +11,7 @@ namespace FERP.Core.Interfaces
             CreateFamilyDto inputModel);
 
         Task<IEnumerable<FamilyListItemDto>> GetUserFamiliesAsync(Guid userId);
+
+        Task<bool> IsUserActiveMemberAsync(Guid userId, Guid familyId);
     }
 }

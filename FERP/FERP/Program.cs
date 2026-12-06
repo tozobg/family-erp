@@ -3,6 +3,7 @@ using FERP.Core.Services;
 using FERP.Data;
 using FERP.Data.Repositories;
 using FERP.Models;
+using FERP.Services;
 using Microsoft.EntityFrameworkCore;
 
 public partial class Program
@@ -21,9 +22,21 @@ public partial class Program
             .AddEntityFrameworkStores<ApplicationDbContext>();
         builder.Services.AddControllersWithViews();
 
+        builder.Services.AddDistributedMemoryCache();
+
+        builder.Services.AddSession(options =>
+        {
+            options.IdleTimeout = TimeSpan.FromMinutes(30);
+            options.Cookie.HttpOnly = true;
+            options.Cookie.IsEssential = true;
+        });
+
         builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
         builder.Services.AddScoped<IFamilyService, FamilyService>();
+
+        builder.Services.AddHttpContextAccessor();
+        builder.Services.AddScoped<ICurrentFamilyService, CurrentFamilyService>();
 
         var app = builder.Build();
 
@@ -41,6 +54,8 @@ public partial class Program
 
         app.UseHttpsRedirection();
         app.UseRouting();
+
+        app.UseSession();
 
         app.UseAuthentication();
         app.UseAuthorization();

@@ -3,7 +3,7 @@
 #nullable disable
 
 using System.Text;
-using FERP.Data;
+using FERP.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

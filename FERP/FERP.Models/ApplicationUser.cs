@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace FERP.Data
+namespace FERP.Models
 {
     public class ApplicationUser : IdentityUser<Guid>
     {

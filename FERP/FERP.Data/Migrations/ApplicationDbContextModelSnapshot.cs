@@ -306,6 +306,26 @@ namespace FERP.Data.Migrations
                     b.ToTable("RecurringTransactions");
                 });
 
+            modelBuilder.Entity("FERP.Models.RecurringTransactionSkip", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("OccurrenceDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("RecurringTransactionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecurringTransactionId", "OccurrenceDate")
+                        .IsUnique();
+
+                    b.ToTable("RecurringTransactionSkips");
+                });
+
             modelBuilder.Entity("FERP.Models.Transaction", b =>
                 {
                     b.Property<Guid>("Id")
@@ -602,6 +622,17 @@ namespace FERP.Data.Migrations
                     b.Navigation("FinancialAccount");
                 });
 
+            modelBuilder.Entity("FERP.Models.RecurringTransactionSkip", b =>
+                {
+                    b.HasOne("FERP.Models.RecurringTransaction", "RecurringTransaction")
+                        .WithMany("SkippedOccurrences")
+                        .HasForeignKey("RecurringTransactionId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("RecurringTransaction");
+                });
+
             modelBuilder.Entity("FERP.Models.Transaction", b =>
                 {
                     b.HasOne("FERP.Models.Category", "Category")
@@ -748,6 +779,8 @@ namespace FERP.Data.Migrations
 
             modelBuilder.Entity("FERP.Models.RecurringTransaction", b =>
                 {
+                    b.Navigation("SkippedOccurrences");
+
                     b.Navigation("Transactions");
                 });
 #pragma warning restore 612, 618

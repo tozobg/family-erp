@@ -23,6 +23,8 @@ namespace FERP.Data
 
         public DbSet<RecurringTransaction> RecurringTransactions { get; set; } = null!;
 
+        public DbSet<RecurringTransactionSkip> RecurringTransactionSkips { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

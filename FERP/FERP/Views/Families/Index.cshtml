@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "My Families";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-semibold">Welcome to FERP!</h1>
+
+        <p class="lead text-muted mt-3">
+            Manage your family's finances together.
+            Choose how you would like to get started.
+        </p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+
+        <div class="col-md-5">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3">
+                        <span class="fs-1">🏡</span>
+                    </div>
+
+                    <h2 class="h4 mb-3">Create a Family</h2>
+
+                    <p class="text-muted mb-4">
+                        Start a new family space, manage your
+                        household finances and invite your loved ones.
+                    </p>
+
+                    <a asp-controller="Families"
+                       asp-action="Create"
+                       class="btn btn-primary px-4">
+                        Create Family
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="mb-3">
+                        <span class="fs-1">👨‍👩‍👧‍👦</span>
+                    </div>
+
+                    <h2 class="h4 mb-3">Join a Family</h2>
+
+                    <p class="text-muted mb-4">
+                        Already have an invitation?
+                        Join an existing family using its invitation code.
+                    </p>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary px-4"
+                            disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

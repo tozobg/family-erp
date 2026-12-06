@@ -1,6 +1,9 @@
-using Microsoft.EntityFrameworkCore;
+using FERP.Core.Interfaces;
+using FERP.Core.Services;
 using FERP.Data;
+using FERP.Data.Repositories;
 using FERP.Models;
+using Microsoft.EntityFrameworkCore;
 
 public partial class Program
 {
@@ -17,6 +20,10 @@ public partial class Program
         builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
             .AddEntityFrameworkStores<ApplicationDbContext>();
         builder.Services.AddControllersWithViews();
+
+        builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+        builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+        builder.Services.AddScoped<IFamilyService, FamilyService>();
 
         var app = builder.Build();
 

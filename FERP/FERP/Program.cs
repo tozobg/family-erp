@@ -2,13 +2,17 @@ using FERP.Core.Interfaces;
 using FERP.Core.Services;
 using FERP.Data;
 using FERP.Data.Repositories;
+using FERP.Data.Seeding;
+using FERP.Data.Seeding.Contracts;
 using FERP.Models;
 using FERP.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FERP.Web.Infrastructure.Extensions;
 
 public partial class Program
 {
-    private static void Main(string[] args)
+    private static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +23,7 @@ public partial class Program
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
         builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
+            .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<ApplicationDbContext>();
         builder.Services.AddControllersWithViews();
 
@@ -31,17 +36,22 @@ public partial class Program
             options.Cookie.IsEssential = true;
         });
 
+        builder.Services.AddHttpContextAccessor();
+
         builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
         builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
         builder.Services.AddScoped<IFamilyService, FamilyService>();
         builder.Services.AddScoped<IFinancialAccountService, FinancialAccountService>();
         builder.Services.AddScoped<ICategoryService, CategoryService>();
         builder.Services.AddScoped<ITransactionService, TransactionService>();
-
-        builder.Services.AddHttpContextAccessor();
         builder.Services.AddScoped<ICurrentFamilyService, CurrentFamilyService>();
 
+        builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
+
         var app = builder.Build();
+
+        await app.UseRolesSeederAsync();
+        await app.UseAdminUserSeederAsync();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())

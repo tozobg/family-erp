@@ -6,6 +6,7 @@
   </Folder>
   <Folder Name="/Web/">
     <Project Path="FERP.ViewModels/FERP.ViewModels.csproj" Id="45f215d3-4262-43cc-9f8a-854ad0f19ece" />
+    <Project Path="FERP.Web.Infrastructure/FERP.Web.Infrastructure.csproj" Id="c10fb7e5-67ea-4a43-b902-767e87146aae" />
     <Project Path="FERP/FERP.csproj" />
   </Folder>
   <Project Path="FERP.Core/FERP.Core.csproj" />

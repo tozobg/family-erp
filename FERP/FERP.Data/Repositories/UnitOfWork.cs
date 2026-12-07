@@ -12,7 +12,7 @@ namespace FERP.Data.Repositories
         public IRepository<FamilySettings> FamilySettings { get; }
         public IFinancialAccountRepository FinancialAccounts { get; }
         public ICategoryRepository Categories { get; }
-        public IRepository<Transaction> Transactions { get; }
+        public ITransactionRepository Transactions { get; }
         public IRepository<Transfer> Transfers { get; }
         public IRepository<RecurringTransaction> RecurringTransactions { get; }
         public IRepository<RecurringTransactionSkip> RecurringTransactionSkips { get; }
@@ -27,7 +27,7 @@ namespace FERP.Data.Repositories
             Categories = new CategoryRepository(_context);
 
             FamilySettings = new Repository<FamilySettings>(_context);
-            Transactions = new Repository<Transaction>(_context);
+            Transactions = new TransactionRepository(context);
             Transfers = new Repository<Transfer>(_context);
             RecurringTransactions = new Repository<RecurringTransaction>(_context);
             RecurringTransactionSkips = new Repository<RecurringTransactionSkip>(_context);

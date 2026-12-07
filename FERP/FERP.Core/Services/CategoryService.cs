@@ -32,7 +32,15 @@ namespace FERP.Core.Services
             if (!isActiveMember)
             {
                 throw new UnauthorizedAccessException(
-                    "You are not an active member of this family.");
+                    ValidationMessages.NotActiveFamilyMember);
+            }
+
+            bool isFamilyAdmin = await _familyService.IsFamilyAdminAsync(userId, familyId);
+
+            if (!isFamilyAdmin)
+            {
+                throw new UnauthorizedAccessException(
+                    ValidationMessages.NotFamilyAdmin);
             }
 
             var categories = await _unitOfWork.Categories.GetByFamilyIdAsync(familyId);
@@ -61,7 +69,14 @@ namespace FERP.Core.Services
             if (!isActiveMember)
             {
                 throw new UnauthorizedAccessException(
-                    "You are not an active member of this family.");
+                    ValidationMessages.NotActiveFamilyMember);
+            }
+
+            bool isFamilyAdmin = await _familyService.IsFamilyAdminAsync(userId, familyId);
+
+            if (!isFamilyAdmin)
+            {
+                throw new UnauthorizedAccessException(ValidationMessages.NotFamilyAdmin);
             }
 
             if (!Enum.IsDefined(inputModel.Type))

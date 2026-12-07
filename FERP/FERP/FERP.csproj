@@ -26,6 +26,7 @@
   <ItemGroup>
     <ProjectReference Include="..\FERP.Core\FERP.Core.csproj" />
     <ProjectReference Include="..\FERP.Data\FERP.Data.csproj" />
+    <ProjectReference Include="..\FERP.ViewModels\FERP.ViewModels.csproj" />
   </ItemGroup>
 
 </Project>

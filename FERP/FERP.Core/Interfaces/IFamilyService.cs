@@ -13,5 +13,7 @@ namespace FERP.Core.Interfaces
         Task<IEnumerable<FamilyListItemDto>> GetUserFamiliesAsync(Guid userId);
 
         Task<bool> IsUserActiveMemberAsync(Guid userId, Guid familyId);
+
+        Task<bool> IsFamilyAdminAsync(Guid userId, Guid familyId);
     }
 }

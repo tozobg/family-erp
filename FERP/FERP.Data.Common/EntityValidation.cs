@@ -28,6 +28,10 @@
         public static class Transaction
         {
             public const int DescriptionMaxLength = 500;
+
+            public const string MinimumAmount = "0.01";
+
+            public const string MaximumAmount = "9999999999999999.99";
         }
 
         public static class Transfer

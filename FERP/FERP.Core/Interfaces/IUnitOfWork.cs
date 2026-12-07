@@ -6,10 +6,10 @@ namespace FERP.Core.Interfaces
     {
         IFamilyRepository Families { get; }
         IFamilyMemberRepository FamilyMembers { get; }
-        IRepository<FamilySettings> FamilySettings { get; }
         IFinancialAccountRepository FinancialAccounts { get; }
         ICategoryRepository Categories { get; }
-        IRepository<Transaction> Transactions { get; }
+        ITransactionRepository Transactions { get; }
+        IRepository<FamilySettings> FamilySettings { get; }
         IRepository<Transfer> Transfers { get; }
         IRepository<RecurringTransaction> RecurringTransactions { get; }
         IRepository<RecurringTransactionSkip> RecurringTransactionSkips { get; }

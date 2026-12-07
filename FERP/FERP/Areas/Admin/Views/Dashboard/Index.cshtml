@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="admin-dashboard">
+    <section class="admin-welcome">
+        <div class="admin-welcome-content">
+            <span class="admin-eyebrow">
+                <i class="bi bi-shield-lock-fill me-2"></i>
+                ADMINISTRATION
+            </span>
+
+            <h1>Welcome to Admin Panel</h1>
+
+            <p>
+                Manage and oversee the Family ERP platform
+                from one central place.
+            </p>
+
+            <a asp-area=""
+               asp-controller="Dashboard"
+               asp-action="Index"
+               class="btn btn-admin">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="admin-welcome-icon">
+            <i class="bi bi-shield-check"></i>
+        </div>
+    </section>
+
+    <div class="admin-section-heading">
+        <div>
+            <h2>Administration Overview</h2>
+            <p>Welcome to your administrative workspace.</p>
+        </div>
+
+        <span class="admin-status">
+            <i class="bi bi-check-circle-fill me-1"></i>
+            Authorized access
+        </span>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card admin-info-card h-100">
+                <div class="admin-card-icon sage">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+
+                <h3>Secure Access</h3>
+
+                <p>
+                    This area is restricted to users
+                    with administrator privileges.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card admin-info-card h-100">
+                <div class="admin-card-icon clay">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <h3>User Roles</h3>
+
+                <p>
+                    Family ERP uses role-based access
+                    to separate standard users and administrators.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card admin-info-card h-100">
+                <div class="admin-card-icon earth">
+                    <i class="bi bi-gear"></i>
+                </div>
+
+                <h3>System Management</h3>
+
+                <p>
+                    The administration area provides
+                    a dedicated space for privileged operations.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>

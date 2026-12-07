@@ -60,7 +60,7 @@ public partial class Program
         }
         else
         {
-            app.UseExceptionHandler("/Home/Error");
+            app.UseExceptionHandler("/Home/Error/500");
             // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }
@@ -68,12 +68,18 @@ public partial class Program
         app.UseHttpsRedirection();
         app.UseRouting();
 
+        app.UseStatusCodePagesWithReExecute("/Home/Error/{0}");
+
         app.UseSession();
 
         app.UseAuthentication();
         app.UseAuthorization();
 
         app.MapStaticAssets();
+
+        app.MapControllerRoute(
+            name: "areas",
+            pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
 
         app.MapControllerRoute(
             name: "default",

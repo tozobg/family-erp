@@ -1,5 +1,4 @@
-﻿
-using FERP.Core.DTOs.Input;
+﻿using FERP.Core.DTOs.Input;
 using FERP.Core.DTOs.Output;
 
 namespace FERP.Core.Interfaces

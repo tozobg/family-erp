@@ -81,5 +81,14 @@ namespace FERP.Core.Services
 
             return userFamilies.Any(family => family.Id == familyId);
         }
+
+        public async Task<bool> IsFamilyAdminAsync(Guid userId, Guid familyId)
+        {
+            var familyMember = await _unitOfWork.FamilyMembers.GetByUserAndFamilyAsync(
+                userId,
+                familyId);
+
+            return familyMember?.IsFamilyAdmin ?? false;
+        }
     }
 }

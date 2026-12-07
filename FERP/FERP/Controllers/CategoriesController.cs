@@ -75,6 +75,10 @@ namespace FERP.Controllers
 
                 return RedirectToAction(nameof(Index));
             }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
             catch (ValidationException ex)
             {
                 ModelState.AddModelError(nameof(inputModel.Name), ex.Message);

@@ -3,6 +3,7 @@ using FERP.Core.DTOs.Input;
 using FERP.Core.DTOs.Output;
 using FERP.Core.Interfaces;
 using FERP.Core.Utilities;
+using FERP.Data.Common.Messages;
 using FERP.Models;
 
 namespace FERP.Core.Services
@@ -29,7 +30,7 @@ namespace FERP.Core.Services
             if (!isActiveMember)
             {
                 throw new UnauthorizedAccessException(
-                    "You are not an active member of this family.");
+                    ValidationMessages.NotActiveFamilyMember);
             }
 
             IEnumerable<FinancialAccount> accounts =
@@ -57,7 +58,7 @@ namespace FERP.Core.Services
             if (familyMember == null)
             {
                 throw new UnauthorizedAccessException(
-                    "You are not an active member of this family.");
+                    ValidationMessages.NotActiveFamilyMember);
             }
 
             FinancialAccount account = new()

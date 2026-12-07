@@ -19,6 +19,7 @@ namespace FERP.Data.Repositories
             Guid userId, Guid familyId)
         {
             return await _context.FamilyMembers
+                .Include(member => member.User)
                 .FirstOrDefaultAsync(member =>
                     member.UserId == userId &&
                     member.FamilyId == familyId &&

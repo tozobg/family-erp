@@ -16,10 +16,28 @@ namespace FERP.Controllers
             return View();
         }
 
+
+        [Route("Home/Error")]
+        [Route("Home/Error/{statusCode:int}")]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public IActionResult Error(int statusCode = 500)
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            Response.StatusCode = statusCode;
+
+            if (statusCode == StatusCodes.Status404NotFound)
+            {
+                return View("NotFound");
+            }
+
+            return View(new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
+        }
+
+        public IActionResult TestError()
+        {
+            throw new Exception("Test exception");
         }
     }
 }

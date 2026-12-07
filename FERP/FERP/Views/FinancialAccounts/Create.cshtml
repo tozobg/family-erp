@@ -1,0 +1,88 @@
+﻿@model FERP.Core.DTOs.Input.CreateFinancialAccountDto
+
+@{
+    ViewData["Title"] = "Create Financial Account";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <a asp-controller="FinancialAccounts"
+           asp-action="Index"
+           class="text-decoration-none text-muted">
+            <i class="bi bi-arrow-left"></i> Back to accounts
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-xl-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-wallet2 display-4"
+                               style="color: #74634D;"></i>
+                        </div>
+
+                        <h1 class="h3 fw-semibold">Create Financial Account</h1>
+                        <p class="text-muted">
+                            Add a new account to manage your family's finances.
+                        </p>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold">
+                                Account Name
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control form-control-lg"
+                                   placeholder="e.g. Savings Account" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Description"
+                                   class="form-label fw-semibold">
+                                Description
+                                <span class="text-muted fw-normal">(Optional)</span>
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="What is this account used for?"></textarea>
+
+                            <span asp-validation-for="Description"
+                                  class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary flex-fill">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary flex-fill">
+                                <i class="bi bi-plus-lg me-1"></i>
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

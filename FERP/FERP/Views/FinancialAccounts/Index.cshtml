@@ -1,0 +1,98 @@
+﻿@model IEnumerable<FERP.Core.DTOs.Output.FinancialAccountListItemDto>
+
+@{
+    ViewData["Title"] = "Financial Accounts";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h1 class="display-6 fw-semibold">Financial Accounts</h1>
+            <p class="text-muted mb-0">
+                Manage your family's financial accounts.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Account
+        </a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var account in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="rounded-3 p-3"
+                                     style="background-color: #F5F0E7;">
+                                    <i class="bi bi-wallet2 fs-3"
+                                       style="color: #74634D;"></i>
+                                </div>
+
+                                @if (account.IsActive)
+                                {
+                                    <span class="badge rounded-pill"
+                                          style="background-color: #71866A;">
+                                        Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary rounded-pill">
+                                        Inactive
+                                    </span>
+                                }
+                            </div>
+
+                            <h2 class="h5 fw-semibold mb-2">
+                                @account.Name
+                            </h2>
+
+                            @if (!string.IsNullOrWhiteSpace(account.Description))
+                            {
+                                <p class="text-muted mb-3">
+                                    @account.Description
+                                </p>
+                            }
+                            else
+                            {
+                                <p class="text-muted mb-3">
+                                    No description provided.
+                                </p>
+                            }
+
+                            <div class="small text-muted">
+                                Created on @account.CreatedOn.ToLocalTime().ToString("dd MMM yyyy")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-wallet2 display-3"
+                   style="color: #A9A17C;"></i>
+
+                <h2 class="h4 mt-3">No accounts yet</h2>
+
+                <p class="text-muted">
+                    Create your first financial account to get started.
+                </p>
+
+                <a asp-action="Create" class="btn btn-primary mt-2">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Create Account
+                </a>
+            </div>
+        </div>
+    }
+</div>

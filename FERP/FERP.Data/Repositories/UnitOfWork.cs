@@ -11,7 +11,7 @@ namespace FERP.Data.Repositories
         public IFamilyMemberRepository FamilyMembers { get; }
         public IRepository<FamilySettings> FamilySettings { get; }
         public IFinancialAccountRepository FinancialAccounts { get; }
-        public IRepository<Category> Categories { get; }
+        public ICategoryRepository Categories { get; }
         public IRepository<Transaction> Transactions { get; }
         public IRepository<Transfer> Transfers { get; }
         public IRepository<RecurringTransaction> RecurringTransactions { get; }
@@ -23,9 +23,10 @@ namespace FERP.Data.Repositories
 
             Families = new FamilyRepository(_context); 
             FamilyMembers = new FamilyMemberRepository(_context);
-            FamilySettings = new Repository<FamilySettings>(_context);
             FinancialAccounts = new FinancialAccountRepository(_context);
-            Categories = new Repository<Category>(_context);
+            Categories = new CategoryRepository(_context);
+
+            FamilySettings = new Repository<FamilySettings>(_context);
             Transactions = new Repository<Transaction>(_context);
             Transfers = new Repository<Transfer>(_context);
             RecurringTransactions = new Repository<RecurringTransaction>(_context);

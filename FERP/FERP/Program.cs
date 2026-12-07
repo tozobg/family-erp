@@ -35,6 +35,7 @@ public partial class Program
         builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
         builder.Services.AddScoped<IFamilyService, FamilyService>();
         builder.Services.AddScoped<IFinancialAccountService, FinancialAccountService>();
+        builder.Services.AddScoped<ICategoryService, CategoryService>();
 
         builder.Services.AddHttpContextAccessor();
         builder.Services.AddScoped<ICurrentFamilyService, CurrentFamilyService>();

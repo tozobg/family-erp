@@ -1,0 +1,141 @@
+﻿@model IEnumerable<FERP.Core.DTOs.Output.CategoryListItemDto>
+
+@{
+    ViewData["Title"] = "Categories";
+
+    var incomeCategories = Model
+        .Where(c => c.Type == FERP.Models.Enums.TransactionType.Income)
+        .ToList();
+
+    var expenseCategories = Model
+        .Where(c => c.Type == FERP.Models.Enums.TransactionType.Expense)
+        .ToList();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-1">Categories</h1>
+            <p class="text-muted mb-0">
+                Manage your family's income and expense categories.
+            </p>
+        </div>
+
+        <a asp-controller="Categories"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Category
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-graph-up-arrow fs-4 me-2"
+                           style="color: #71866A;"></i>
+                        <h2 class="h5 mb-0">Income</h2>
+                        <span class="badge ms-auto"
+                              style="background-color: #71866A;">
+                            @incomeCategories.Count
+                        </span>
+                    </div>
+
+                    @if (incomeCategories.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var category in incomeCategories)
+                            {
+                                <div class="list-group-item px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-semibold">
+                                                @category.Name
+                                            </div>
+
+                                            @if (!string.IsNullOrWhiteSpace(category.Description))
+                                            {
+                                                <small class="text-muted">
+                                                    @category.Description
+                                                </small>
+                                            }
+                                        </div>
+
+                                        @if (!category.IsActive)
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Inactive
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0 py-3">
+                            No income categories yet.
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-graph-down-arrow fs-4 me-2"
+                           style="color: #B66D60;"></i>
+                        <h2 class="h5 mb-0">Expenses</h2>
+                        <span class="badge ms-auto"
+                              style="background-color: #B66D60;">
+                            @expenseCategories.Count
+                        </span>
+                    </div>
+
+                    @if (expenseCategories.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var category in expenseCategories)
+                            {
+                                <div class="list-group-item px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-semibold">
+                                                @category.Name
+                                            </div>
+
+                                            @if (!string.IsNullOrWhiteSpace(category.Description))
+                                            {
+                                                <small class="text-muted">
+                                                    @category.Description
+                                                </small>
+                                            }
+                                        </div>
+
+                                        @if (!category.IsActive)
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Inactive
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0 py-3">
+                            No expense categories yet.
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

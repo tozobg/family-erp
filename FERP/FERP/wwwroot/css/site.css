@@ -568,3 +568,173 @@ h1, h2, h3, h4, h5, h6 {
 .personal-data-actions form {
     margin: 0;
 }
+
+
+/* =========================================
+   Admin Dashboard
+   ========================================= */
+
+.admin-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.admin-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem;
+    background: linear-gradient(135deg, #74634D, #5F503F);
+    border-radius: var(--radius-lg);
+    color: var(--color-white);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.admin-welcome-content {
+    max-width: 650px;
+}
+
+.admin-eyebrow {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: #E8DCC8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.admin-welcome h1 {
+    margin-bottom: 0.75rem;
+    color: var(--color-white);
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+
+.admin-welcome p {
+    margin-bottom: 1.5rem;
+    color: #F0E8DC;
+    font-size: 1.05rem;
+}
+
+.admin-welcome-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #E8DCC8;
+    font-size: 5rem;
+}
+
+.btn-admin {
+    padding: 0.7rem 1.25rem;
+    background-color: var(--color-cream);
+    color: var(--color-earth);
+    font-weight: 600;
+}
+
+.btn-admin:hover {
+    background-color: var(--color-white);
+    color: var(--color-earth);
+    box-shadow: var(--shadow-hover);
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-section-heading h2 {
+    margin-bottom: 0.3rem;
+    font-size: 1.5rem;
+}
+
+.admin-section-heading p {
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+}
+
+.admin-status {
+    padding: 0.45rem 0.8rem;
+    border-radius: 30px;
+    background-color: #EDF3E9;
+    color: var(--color-success);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.admin-info-card {
+    padding: 1.75rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.admin-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.25rem;
+    border-radius: var(--radius-md);
+    font-size: 1.5rem;
+}
+
+.admin-card-icon.sage {
+    background-color: #EDF0E6;
+    color: #71866A;
+}
+
+.admin-card-icon.clay {
+    background-color: #F8EFE5;
+    color: #B98555;
+}
+
+.admin-card-icon.earth {
+    background-color: #EEE9E1;
+    color: var(--color-earth);
+}
+
+.admin-info-card h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+}
+
+.admin-info-card p {
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 767.98px) {
+    .admin-welcome {
+        padding: 2rem;
+    }
+
+    .admin-welcome-icon {
+        display: none;
+    }
+
+    .admin-welcome h1 {
+        font-size: 1.8rem;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

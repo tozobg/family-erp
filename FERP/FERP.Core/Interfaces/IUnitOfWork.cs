@@ -8,7 +8,7 @@ namespace FERP.Core.Interfaces
         IFamilyMemberRepository FamilyMembers { get; }
         IRepository<FamilySettings> FamilySettings { get; }
         IFinancialAccountRepository FinancialAccounts { get; }
-        IRepository<Category> Categories { get; }
+        ICategoryRepository Categories { get; }
         IRepository<Transaction> Transactions { get; }
         IRepository<Transfer> Transfers { get; }
         IRepository<RecurringTransaction> RecurringTransactions { get; }

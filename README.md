@@ -187,26 +187,39 @@ The seeding process is designed to be idempotent, avoiding duplicate roles and i
 Administrator credentials are configured through application secrets rather than hardcoded in source code.
 
 ---
-
 ## Installation & Setup
 
 ### Prerequisites
 
-- .NET SDK compatible with the solution.
-- Microsoft SQL Server.
-- Visual Studio or another compatible .NET IDE.
-- Entity Framework Core CLI tools.
+Make sure the following tools are installed:
+
+- .NET 10 SDK
+- Microsoft SQL Server (Express, Developer, or another compatible edition)
+- Visual Studio 2022 or later, or another compatible .NET IDE
+- Entity Framework Core CLI tools (`dotnet-ef`)
 
 ### 1. Clone the Repository
+
+Open a terminal and execute:
 
 ```bash
 git clone https://github.com/tozobg/family-erp.git
 cd family-erp
 ```
 
-### 2. Configure User Secrets
+### 2. Restore NuGet Packages
 
-Navigate to the web application project:
+From the repository root directory, run:
+
+```bash
+dotnet restore FERP.slnx
+```
+
+This restores all NuGet dependencies required by the solution.
+
+### 3. Configure User Secrets
+
+Navigate to the ASP.NET Core web application project:
 
 ```bash
 cd FERP/FERP
@@ -218,52 +231,61 @@ Initialize User Secrets:
 dotnet user-secrets init
 ```
 
-Configure the SQL Server connection string:
+Configure the database connection string and the initial administrator account:
 
 ```bash
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "YOUR_CONNECTION_STRING"
-```
-
-Configure the initial administrator account:
-
-```bash
 dotnet user-secrets set "UserSeed:AdminAccount:Email" "admin@example.com"
 dotnet user-secrets set "UserSeed:AdminAccount:Password" "YOUR_STRONG_PASSWORD"
 ```
 
-Replace the example values with your own local configuration.
+**Example connection strings:**
 
-For Windows Authentication, a connection string can use:
+Windows Authentication:
 
 ```text
 Server=.;Database=FERP;Trusted_Connection=True;TrustServerCertificate=True;
 ```
 
-For SQL Server Authentication, use the appropriate SQL Server username and password instead.
+SQL Server Authentication:
 
-Do not commit passwords, connection strings, or other sensitive configuration values to source control.
+```text
+Server=.;Database=FERP;User Id=YOUR_USERNAME;Password=YOUR_PASSWORD;TrustServerCertificate=True;
+```
 
-### 3. Apply Database Migrations
+Replace the placeholders with your actual SQL Server connection details and administrator credentials.
 
-From the `FERP/FERP` directory, execute:
+**Important:** User Secrets are used to keep sensitive configuration values outside the source code. Never commit passwords or other sensitive credentials to the repository.
+
+### 4. Apply Database Migrations
+
+Make sure the Entity Framework Core CLI tools are installed. If necessary, install them using:
+
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+From the `FERP/FERP` directory, apply the database migrations:
 
 ```bash
 dotnet ef database update --project ../FERP.Data --startup-project .
 ```
 
-This applies the existing Entity Framework Core migrations and creates or updates the database.
+This creates the database and applies all existing migrations.
 
-### 4. Run the Application
+### 5. Run the Application
 
-From the `FERP/FERP` directory:
+From the `FERP/FERP` directory, start the application:
 
 ```bash
 dotnet run
 ```
 
-Alternatively, open the solution in your IDE and run the `FERP` web application project.
+Alternatively, open `FERP/FERP.slnx` in Visual Studio and run the `FERP` startup project.
 
-On startup, the application executes the Identity seeding process.
+After the application starts, open the URL displayed in the terminal or browser launch window.
+
+The initial administrator account is created automatically using the credentials configured in User Secrets.
 
 ---
 

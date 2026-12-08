@@ -187,6 +187,7 @@ The seeding process is designed to be idempotent, avoiding duplicate roles and i
 Administrator credentials are configured through application secrets rather than hardcoded in source code.
 
 ---
+
 ## Installation & Setup
 
 ### Prerequisites
@@ -273,6 +274,22 @@ dotnet ef database update --project ../FERP.Data --startup-project .
 
 This creates the database and applies all existing migrations.
 
+**Visual Studio – Package Manager Console alternative:**
+
+If you prefer using the Package Manager Console:
+
+1. Open `FERP/FERP.slnx` in Visual Studio.
+2. In Solution Explorer, right-click the `FERP` project and select **Set as Startup Project**.
+3. Open **Tools → NuGet Package Manager → Package Manager Console**.
+4. Set the **Default project** dropdown (at the top of the console) to `FERP.Data`.
+5. Execute:
+
+```powershell
+Update-Database
+```
+
+**Important:** Make sure `FERP` is selected as the Startup Project and `FERP.Data` is selected as the Default Project before running the migration command.
+
 ### 5. Run the Application
 
 From the `FERP/FERP` directory, start the application:
@@ -281,11 +298,11 @@ From the `FERP/FERP` directory, start the application:
 dotnet run
 ```
 
-Alternatively, open `FERP/FERP.slnx` in Visual Studio and run the `FERP` startup project.
+Alternatively, open `FERP/FERP.slnx` in Visual Studio, make sure `FERP` is selected as the Startup Project, and run the application.
 
 After the application starts, open the URL displayed in the terminal or browser launch window.
 
-The initial administrator account is created automatically using the credentials configured in User Secrets.
+The initial administrator account, family, financial account, default categories, and demo transactions are created automatically during application startup.
 
 ---
 

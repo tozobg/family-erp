@@ -4,6 +4,9 @@
     <Project Path="FERP.Data/FERP.Data.csproj" />
     <Project Path="FERP.Models/FERP.Models.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="FERP.ServicesTests/FERP.ServicesTests.csproj" Id="dcd0062d-be02-4212-9b25-3bf9b999f4e3" />
+  </Folder>
   <Folder Name="/Web/">
     <Project Path="FERP.ViewModels/FERP.ViewModels.csproj" Id="45f215d3-4262-43cc-9f8a-854ad0f19ece" />
     <Project Path="FERP.Web.Infrastructure/FERP.Web.Infrastructure.csproj" Id="c10fb7e5-67ea-4a43-b902-767e87146aae" />

@@ -1,36 +1,338 @@
 # Family ERP (FERP)
 
-**Plan. Manage. Grow Together.**
+**Family ERP** is an ASP.NET Core MVC web application designed to help families organize and manage their shared and personal finances.
 
-Family ERP is a web application designed to help families organize and manage their everyday household activities in one place.
+The application provides a centralized environment for managing family financial accounts, income and expenses, and transaction categories. Users can create families, select their active family workspace, and manage financial information according to their membership and access rights.
 
-The initial focus is on family finance management, allowing family members to track income, expenses, budgets and financial activity.
-
-## Planned Features
-
-- Family creation and member management
-- Role-based access and permissions
-- Personal and family finances
-- Income and expense tracking
-- Categories and budgets
-- Financial reports and statistics
-- Family vehicle management
-
-## Technology Stack
-
-- C#
-- ASP.NET Core MVC
-- Entity Framework Core
-- Microsoft SQL Server
-- ASP.NET Core Identity
-- Bootstrap
-
-## Project Status
-
-🚧 Currently under development.
-
-Developed as an individual final project for the **SoftUni ASP.NET Advanced** course.
+The project focuses on layered architecture, separation of concerns, secure authentication, role-based authorization, server-side validation, and automated testing.
 
 ---
 
-**Family ERP – Bringing family life together.**
+## Key Features
+
+### Family Management
+
+- Create and manage family workspaces.
+- View families associated with the authenticated user.
+- Select an active family workspace.
+- Store the currently selected family in ASP.NET Core Session.
+- Assign the creator as the initial Family Administrator.
+
+### Financial Management
+
+- Create personal financial accounts within a family.
+- Organize transactions using income and expense categories.
+- Record financial transactions with descriptions, dates, amounts, and associated accounts.
+- Apply family membership and account ownership rules when accessing transactions.
+
+### Transaction Management
+
+- View family transactions.
+- Search transactions by description, category, or financial account.
+- Filter transactions by type.
+- Navigate transaction results using pagination.
+- Enforce access restrictions based on family membership and member type.
+
+### Authentication and Authorization
+
+- ASP.NET Core Identity integration.
+- Custom `ApplicationUser` based on `IdentityUser<Guid>`.
+- Role-based authorization with `User` and `Administrator` roles.
+- Authenticator-based Two-Factor Authentication support.
+- Recovery codes and remembered-device functionality.
+- Separate administrative area protected by the `Administrator` role.
+
+### Administrative Area
+
+- Dedicated MVC Area for administrative functionality.
+- Administrator-only dashboard.
+- Centralized authorization and antiforgery protection through a shared base controller.
+
+### Application Infrastructure
+
+- Entity Framework Core with Microsoft SQL Server.
+- Dependency Injection.
+- Repository and Unit of Work patterns.
+- Centralized business logic in service classes.
+- Custom error pages for HTTP 404 and 500 responses.
+- Database and application-level validation.
+
+---
+
+## Screenshots & UI Preview
+
+Screenshots will be added to illustrate the application's main pages and user interface.
+
+Suggested screenshots:
+
+- Application dashboard.
+- Family selection and creation.
+- Financial accounts.
+- Categories.
+- Transaction list and filtering.
+- Transaction creation.
+- Administrative dashboard.
+- Database structure.
+
+Screenshots are stored in:
+
+`docs/screenshots/`
+
+---
+
+## Architecture & Project Structure
+
+The solution follows a layered architecture that separates the web interface, business logic, domain models, and data access.
+
+### Solution Projects
+
+| Project                   | Responsibility                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `FERP`                    | ASP.NET Core MVC application, controllers, Razor Views, Areas, Identity UI, and application configuration |
+| `FERP.Core`               | Business services, interfaces, input/output DTOs, and business logic                                      |
+| `FERP.Data`               | Entity Framework Core DbContext, configurations, repositories, Unit of Work, migrations, and data seeding |
+| `FERP.Models`             | Domain entities, enumerations, and custom Identity user                                                   |
+| `FERP.ViewModels`         | View models used by the MVC presentation layer                                                            |
+| `FERP.Data.Common`        | Shared validation utilities and validation messages                                                       |
+| `FERP.Web.Infrastructure` | Web application infrastructure and configuration extensions                                               |
+| `FERP.ServicesTests`      | Automated unit tests for business services                                                                |
+
+### Architectural Principles
+
+- Separation of concerns between application layers.
+- Dependency Injection for service and repository dependencies.
+- Business rules implemented in the service layer rather than MVC controllers.
+- Repository pattern for data access abstraction.
+- Unit of Work pattern for coordinating persistence operations.
+- DTOs for transferring data between application layers.
+- Centralized Entity Framework Core configurations using `IEntityTypeConfiguration<T>`.
+- Server-side authorization and family membership checks for sensitive operations.
+
+---
+
+## Database Design
+
+The application uses Microsoft SQL Server and Entity Framework Core.
+
+The domain model includes the following main entities:
+
+- `Family`
+- `FamilyMember`
+- `FamilySettings`
+- `FinancialAccount`
+- `Category`
+- `Transaction`
+- `Transfer`
+- `RecurringTransaction`
+- `RecurringTransactionSkip`
+
+ASP.NET Core Identity entities are also included for user authentication and role management.
+
+Entity relationships, database constraints, indexes, business rules, and architectural decisions are documented separately.
+
+**Detailed documentation:** [`docs/DATABASE-DESIGN.md`](docs/DATABASE-DESIGN.md)
+
+Some domain structures, including recurring transaction skip records, are present in the database model but are not yet fully implemented as application workflows.
+
+---
+
+## Security & Validation
+
+Security and validation are applied across the application layers.
+
+### Authentication and Authorization
+
+- ASP.NET Core Identity handles user authentication.
+- Role-based authorization separates regular users from administrators.
+- The Admin Area requires the `Administrator` role.
+- Authenticator-based Two-Factor Authentication is supported.
+
+### Request Protection
+
+- Antiforgery validation is applied to MVC controllers through shared base controllers.
+- Razor Pages use ASP.NET Core Identity's built-in security mechanisms.
+- Session cookies are configured as HTTP-only.
+- Sensitive operations verify the current user's family membership and permissions.
+
+### Data Validation
+
+- Data Annotations provide input validation.
+- `DtoValidator` performs server-side DTO validation.
+- Business services validate business rules, ownership, permissions, and entity relationships.
+- Entity Framework Core configurations define database relationships and constraints.
+- Razor validation helpers support client-side validation where configured.
+
+### Error Handling
+
+- Custom HTTP 404 Not Found page.
+- Custom HTTP 500 error page.
+- Centralized exception handling in the application pipeline.
+- Request identifiers are included in error information to support troubleshooting.
+
+---
+
+## Data Seeding
+
+The application includes an Identity seeding mechanism that runs during application startup.
+
+The seeding process:
+
+1. Creates the `User` and `Administrator` roles if they do not already exist.
+2. Creates an initial administrator account using configured credentials.
+3. Assigns both roles to the initial administrator.
+4. Creates an initial family for the administrator if they do not already have one.
+
+The seeding process is designed to be idempotent, avoiding duplicate roles and initial records when the application starts repeatedly.
+
+Administrator credentials are configured through application secrets rather than hardcoded in source code.
+
+---
+
+## Installation & Setup
+
+### Prerequisites
+
+- .NET SDK compatible with the solution.
+- Microsoft SQL Server.
+- Visual Studio or another compatible .NET IDE.
+- Entity Framework Core CLI tools.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/tozobg/family-erp.git
+cd family-erp
+```
+
+### 2. Configure User Secrets
+
+Navigate to the web application project:
+
+```bash
+cd FERP/FERP
+```
+
+Initialize User Secrets:
+
+```bash
+dotnet user-secrets init
+```
+
+Configure the SQL Server connection string:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "YOUR_CONNECTION_STRING"
+```
+
+Configure the initial administrator account:
+
+```bash
+dotnet user-secrets set "UserSeed:AdminAccount:Email" "admin@example.com"
+dotnet user-secrets set "UserSeed:AdminAccount:Password" "YOUR_STRONG_PASSWORD"
+```
+
+Replace the example values with your own local configuration.
+
+For Windows Authentication, a connection string can use:
+
+```text
+Server=.;Database=FERP;Trusted_Connection=True;TrustServerCertificate=True;
+```
+
+For SQL Server Authentication, use the appropriate SQL Server username and password instead.
+
+Do not commit passwords, connection strings, or other sensitive configuration values to source control.
+
+### 3. Apply Database Migrations
+
+From the `FERP/FERP` directory, execute:
+
+```bash
+dotnet ef database update --project ../FERP.Data --startup-project .
+```
+
+This applies the existing Entity Framework Core migrations and creates or updates the database.
+
+### 4. Run the Application
+
+From the `FERP/FERP` directory:
+
+```bash
+dotnet run
+```
+
+Alternatively, open the solution in your IDE and run the `FERP` web application project.
+
+On startup, the application executes the Identity seeding process.
+
+---
+
+## Unit Tests & Code Coverage
+
+The project includes automated unit tests for its business services, using:
+
+- NUnit
+- Moq
+- Microsoft.NET.Test.Sdk
+- Coverlet
+
+The tests cover service functionality, validation, authorization rules, and business logic.
+
+### Test Results
+
+- **36 tests passed**
+- **84.63% overall line coverage**
+- **75.00% overall branch coverage**
+- **94.31% line coverage in `FERP.Core`**
+
+The business services and validation utilities achieve **93.90% combined line coverage**.
+
+### Running Tests
+
+From the repository root:
+
+```bash
+dotnet test FERP/FERP.slnx
+```
+
+To collect code coverage:
+
+```bash
+dotnet test FERP/FERP.slnx --collect:"XPlat Code Coverage"
+```
+
+The project exceeds the assignment's minimum requirement of 65% business logic coverage.
+
+---
+
+## Demo Videos
+
+Short demonstration videos will be provided to showcase the application.
+
+Planned demonstrations:
+
+- Application setup, database configuration, and migrations.
+- Main application functionality and navigation.
+- Authentication and Two-Factor Authentication.
+
+**Video collection:** [Family ERP Demonstrations](https://drive.google.com/drive/folders/1Yv8YmMbwZAwT96b6_on1UCBsq2rqBvlE?usp=sharing)
+
+---
+
+## Future Improvements
+
+Potential improvements for future development include:
+
+- Completing recurring transaction management and automation.
+- Implementing transaction transfer workflows.
+- Implementing family invitation and membership approval workflows.
+- Expanding the dashboard with financial summaries and statistics.
+- Adding monthly financial overviews.
+- Improving notification handling and user feedback.
+- Expanding administrative functionality.
+
+---
+
+## License
+
+This project was developed as an individual assignment for the **SoftUni ASP.NET Advanced course – October 2026**.

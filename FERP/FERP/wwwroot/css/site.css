@@ -738,3 +738,39 @@ h1, h2, h3, h4, h5, h6 {
         flex-direction: column;
     }
 }
+
+/* Compact navigation */
+.site-navbar .navbar-nav {
+    flex-wrap: nowrap;
+}
+
+.site-navbar .nav-link {
+    white-space: nowrap;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+}
+
+.login-nav {
+    flex-shrink: 0;
+}
+
+.user-email {
+    display: flex;
+    align-items: center;
+    max-width: 190px;
+    overflow: hidden;
+}
+
+    .user-email span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.logout-button {
+    white-space: nowrap;
+}
+
+.user-icon {
+    color: rgb(116, 99, 77);
+}

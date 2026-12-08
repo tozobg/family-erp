@@ -47,11 +47,14 @@ public partial class Program
         builder.Services.AddScoped<ICurrentFamilyService, CurrentFamilyService>();
 
         builder.Services.AddScoped<IIdentitySeeder, IdentitySeeder>();
+        builder.Services.AddScoped<IDemoDataSeeder, DemoDataSeeder>();
+        builder.Services.AddScoped<DemoDataSeeder>();
 
         var app = builder.Build();
 
         await app.UseRolesSeederAsync();
         await app.UseAdminUserSeederAsync();
+        await app.UseDemoDataSeederAsync();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())

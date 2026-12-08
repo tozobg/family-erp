@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using FERP.Data.Seeding;
 using FERP.Data.Seeding.Contracts;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FERP.Web.Infrastructure.Extensions
@@ -26,6 +27,19 @@ namespace FERP.Web.Infrastructure.Extensions
                 .GetRequiredService<IIdentitySeeder>();
 
             await identitySeeder.SeedAdminUserAsync();
+
+            return application;
+        }
+
+        public static async Task<WebApplication> UseDemoDataSeederAsync(this WebApplication application)
+        {
+            using IServiceScope scope = application.Services.CreateScope();
+
+            IDemoDataSeeder demoDataSeeder = scope.ServiceProvider
+                .GetRequiredService<IDemoDataSeeder>();
+
+            await demoDataSeeder.SeedCategoriesAsync();
+            await demoDataSeeder.SeedTransactionsAsync();
 
             return application;
         }

@@ -1,3 +1,13 @@
+<h1 align="center">FERP – Family ERP</h1>
+
+<p align="center">
+  Plan • Manage • Grow Together
+</p>
+
+<p align="center">
+  <img src="docs/ferp_logo.png" alt="FERP - Family ERP Logo" width="420">
+</p>
+
 # Family ERP (FERP)
 
 **Family ERP** is an ASP.NET Core MVC web application designed to help families organize and manage their shared and personal finances.
